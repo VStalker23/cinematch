@@ -1,0 +1,50 @@
+# Private configuration; checked-in examples remain visible.
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.env
+*.env.local
+*.pem
+*.key
+*.p12
+*.pfx
+*service-account*.json
+*credentials*.json
+
+# Local dependencies, generated output and caches.
+backend/.venv/
+.venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.pyc
+node_modules/
+dist/
+*.log
+
+# Private databases, backups and exports.
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.backup
+*.sql
+*.sql.gz
+*.csv
+*.xlsx
+!backend/alembic/**/*.sql
+
+# Large/licensed media stays out of Git; only the README and .gitkeep are tracked.
+backend/media/*
+!backend/media/README.md
+!backend/media/.gitkeep
+*.mp4
+*.m4v
+*.mov
+*.mkv
+*.webm
+*.avi

@@ -1,0 +1,22 @@
+# Optional: PostgreSQL only, with persistent storage and a health check.
+# Run the backend and frontend on the host as described in README.md.
+# NOTE: this file was written without Docker available and has not been run.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: cinematch
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in your shell or a .env file}
+      POSTGRES_DB: cinematch
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - cinematch_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cinematch -d cinematch"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  cinematch_pgdata:
