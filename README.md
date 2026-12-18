@@ -262,3 +262,4 @@ Production deployment would require HTTPS, secure cookie/CORS settings, persiste
 media storage, backups, appropriate access controls, upload limits/timeouts, monitoring and
 independent security and accessibility review. See [security](docs/SECURITY.md) and
 [limitations](docs/LIMITATIONS.md).
+# cinematch
